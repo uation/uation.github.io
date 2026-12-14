@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>轻传 · 四端直传</title>
+  <meta name="description" content="轻传：一个装得进一张图的跨平台点对点文件传输应用。安卓、iPhone、Windows、macOS 互相直传，文件不经过服务器。">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="轻传">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAABIFBMVEUsU//9/v8jTP8dR/+5xv+vvf/n6/89Yf9GaP/O1/9Wdf9th/+Tp//b4f96k/+FnP9hfv/Czv+fsf8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFFDIkAAAAYHRSTlP/////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeyj7HAAACA0lEQVR42u3bXU8jMQyF4cRO08xHp6X//8cuswtbpitBq4mSHu37SFxxc7AgsR0aAgAAAAAAAAAAAAAAAAAA/zdTDL0oxo5DcbnQOcazmV7o+KZW7DV0jItWsf+EjunoeqFjnlwvdIyH4HqhhYr9JfRa7E5/j25m69dD3DahY770KLYfz2lIT4h3ru2LbUvc6zQ2Lrbvz/xublpsK7GKoWWx/RArmdtd6zbUCv3esFqXQ3ensVXqU7XIedL7nU7t+hAbK2WeWrbXdUqdGg8yViF1+ynGxrTvCOkyLz5ZpuPdj6gwmdv2aFfZgeQ+l3et0EKrptynIa0Sehj19h5zkNswnV6wzPZD6Ovrldns2y6z09bghx4qpPjd9+cXXIb5lGPWenOxsHZ9WelgCH75faBlqce2j+ZaKLSPn2Nu1inzfJusZcr8ZW+jEdps3uwwJMpctuuxbP6ULmU+/7MTODzhOrW/cLy87V6rX6xxmZc6G6amLy6pzl6sZZ2nakt1b3afpHo7dRNbmbY92ud6oU997u6d217v0iUpnXljlWeXZN1a0h0vLu1nrJ3FHhbrOGb9Pb/K8WGlFPNue4PNoWvBHtdvQ3NQGwLui60zjfutExFaIdxaa6kNk5ekF/pzXNQK/TGYZ7n/nl+LHeT4mAIfVQAAAAAAAAAAAAAAAAAAQM4v/ioS57ZbtZgAAAAASUVORK5CYII=">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="grid-lines"></div>
+  </div>
+
+  <div class="shell">
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" aria-label="轻传">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3f68ff"/>
+                <stop offset="1" stop-color="#1c36c7"/>
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="12" fill="url(#lg)"/>
+            <path d="M12 18.5h14.2l-3.2-3.2 2.1-2.1 6.8 6.8-6.8 6.8-2.1-2.1 3.2-3.2H12z" fill="#fff"/>
+            <path d="M36 29.5H21.8l3.2 3.2-2.1 2.1-6.8-6.8 6.8-6.8 2.1 2.1-3.2 3.2H36z" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>轻传</strong>
+          <small>a tiny P2P drop</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="chip" type="button" hidden>安装应用</button>
+        <button id="nameBtn" class="chip" type="button" title="修改设备名">
+          <span id="myAvatar" aria-hidden="true">🖥️</span>
+          <span id="myName" class="chip-name">这台设备</span>
+          <svg class="icon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 1.9a1.5 1.5 0 0 1 2.1 2.1L5.2 12.2l-3.2.9.9-3.2z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 首页 -->
+      <section id="homeView" class="view">
+        <div class="hero">
+          <p class="eyebrow">ANDROID · iOS · WINDOWS · macOS</p>
+          <h1>把文件，<br>递到另一台<span class="accent">屏幕</span>。</h1>
+          <p class="lede">不用数据线，不用登录，不用上传。一个房间码，文件从你的设备直接飞向对方的设备。</p>
+          <div class="hero-tags">
+            <span>端到端加密</span>
+            <span>点对点直传</span>
+            <span>可安装 PWA · 约 <b id="heroSize">— KB</b></span>
+          </div>
+        </div>
+
+        <div class="action-grid">
+          <article class="card join-card primary-card">
+            <div class="card-head"><span class="num">01</span><h2>开一个房间</h2></div>
+            <p>在这台设备上生成一个 6 位房间码，把链接或码递给对方。</p>
+            <button id="createBtn" class="btn light big" type="button">
+              <span>创建房间</span><span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+          <article class="card join-card">
+            <div class="card-head"><span class="num">02</span><h2>加入房间</h2></div>
+            <p>输入对方的 6 位房间码，或直接打开对方发来的链接。</p>
+            <form id="joinForm" class="join-row" autocomplete="off">
+              <input id="codeInput" class="code-input" type="text" inputmode="text"
+                     autocapitalize="characters" autocorrect="off" spellcheck="false"
+                     maxlength="6" placeholder="A7K9Q2" aria-label="6 位房间码">
+              <button class="btn primary" type="submit">加入</button>
+            </form>
+          </article>
+        </div>
+
+        <div class="steps" aria-label="使用步骤">
+          <div><b>1</b><span>一台开房 · 一台加入</span></div>
+          <div><b>2</b><span>看到对方后，点它发文件</span></div>
+          <div><b>3</b><span>接收端自动保存，也可手动再存</span></div>
+        </div>
+
+        <p class="home-note">配对依赖公共信令中继完成握手；握手之后，文件在设备之间直传，不经过服务器。</p>
+      </section>
+
+      <!-- 房间 -->
+      <section id="roomView" class="view" hidden>
+        <div class="room-card card">
+          <div class="room-left">
+            <span class="label">房间码</span>
+            <div class="room-code" id="roomCode" aria-live="polite">------</div>
+            <p class="room-status" id="roomStatus">正在进入房间…</p>
+          </div>
+          <div class="room-actions">
+            <button id="copyLinkBtn" class="btn soft" type="button">复制链接</button>
+            <button id="qrBtn" class="btn soft" type="button">二维码</button>
+            <button id="leaveBtn" class="btn text" type="button">退出</button>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>附近的设备</h2>
+            <p id="peerHint">让另一台设备输入房间码加入。</p>
+          </div>
+          <button id="sendAllBtn" class="btn soft" type="button">发送给所有人</button>
+        </div>
+
+        <div id="peerGrid" class="peer-grid" aria-live="polite"></div>
+        <div id="emptyPeers" class="empty-peers">
+          <div class="radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+          <p>还在等另一台设备…</p>
+          <button id="showQrBtn" class="linkish" type="button">给对方看二维码</button>
+        </div>
+
+        <section class="transfers-section">
+          <div class="section-head">
+            <div>
+              <h2>传输记录</h2>
+              <p>文件不落在云端。接收到的文件会进入浏览器的下载目录。</p>
+            </div>
+            <button id="clearBtn" class="btn text" type="button">清空记录</button>
+          </div>
+          <div id="transferList" class="transfer-list" aria-live="polite"></div>
+          <div id="emptyTransfers" class="empty-transfers">还没有传输。把文件拖到设备卡片上，或点“发文件”。</div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>点对点直传</span><span class="dot-sep">·</span>
+      <span>文件不经过服务器</span><span class="dot-sep">·</span>
+      <span id="footVersion">轻传</span>
+    </footer>
+
+    <div id="iosHint" class="ios-hint" hidden>
+      <span>安装到主屏幕：点 Safari 底部的 <b>分享 ⤴</b> → <b>添加到主屏幕</b></span>
+      <button id="iosHintClose" type="button" aria-label="关闭提示">×</button>
+    </div>
+  </div>
+
+  <!-- 隐藏的文件选择器 -->
+  <input id="fileInput" type="file" multiple hidden>
+
+  <!-- 拖拽覆盖层 -->
+  <div id="dropOverlay" class="drop-overlay" hidden>
+    <div class="drop-card">
+      <span class="drop-kicker">DROP TO SEND</span>
+      <b>松手，发送给</b>
+      <span id="dropTargetLabel">所有人</span>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <!-- 二维码 -->
+  <dialog id="qrDialog" class="dialog">
+    <button id="qrClose" class="dialog-close" type="button" aria-label="关闭">×</button>
+    <h3>扫码加入</h3>
+    <p class="dialog-sub">用手机相机或浏览器扫一扫，直接进入这个房间。</p>
+    <div class="qr-wrap"><div id="qrBox"></div></div>
+    <div class="qr-link">
+      <code id="qrLink"></code>
+      <button id="qrCopyBtn" class="btn soft small" type="button">复制</button>
+    </div>
+  </dialog>
+
+  <!-- 设备名 -->
+  <dialog id="nameDialog" class="dialog">
+    <button id="nameClose" class="dialog-close" type="button" aria-label="关闭">×</button>
+    <h3>给这台设备起个名字</h3>
+    <p class="dialog-sub">对方会在设备列表里看到它。</p>
+    <form id="nameForm">
+      <input id="nameInput" class="text-input" maxlength="24" placeholder="例如：小明的电脑"
+             autocomplete="off" aria-label="设备名">
+      <div class="dialog-actions">
+        <button id="nameCancel" class="btn text" type="button">取消</button>
+        <button class="btn primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">轻传需要启用 JavaScript 才能建立点对点连接。</div>
+  </noscript>
+  <script type="importmap">
+    {
+      "imports": {
+        "trystero": "https://cdn.jsdelivr.net/npm/trystero@0.27.0/+esm",
+        "qrcode-generator": "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/+esm"
+      }
+    }
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

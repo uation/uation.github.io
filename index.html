@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uation · 小东西</title>
+  <meta name="theme-color" content="#f4f2ec">
+  <style>
+    :root { color-scheme: light dark; --bg:#f4f2ec; --ink:#121621; --muted:#5e6678; --line:rgba(22,28,45,.1); --panel:#fff; --accent:#2c53ff; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b0d13; --ink:#f3f5fb; --muted:#a0a9bd; --line:rgba(255,255,255,.1); --panel:#141825; --accent:#7c96ff; } }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100dvh; display:grid; place-items:center; padding:28px 18px; background:var(--bg); color:var(--ink); font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    main { width:min(100%,560px); }
+    .eyebrow { margin:0 0 10px; font-family:ui-monospace,Consolas,monospace; font-size:11px; letter-spacing:.18em; color:var(--muted); }
+    h1 { margin:0; font-size:clamp(44px,9vw,76px); line-height:1; letter-spacing:-.05em; }
+    p.lede { margin:16px 0 26px; color:var(--muted); line-height:1.6; }
+    a.card { display:flex; align-items:center; gap:14px; padding:18px; border:1px solid var(--line); border-radius:22px; background:var(--panel); color:inherit; text-decoration:none; transition:transform .2s ease, border-color .2s ease; }
+    a.card:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .mark { display:grid; place-items:center; flex:0 0 auto; width:52px; height:52px; border-radius:16px; background:var(--accent); color:#fff; font-size:20px; font-weight:800; }
+    .card strong { display:block; font-size:17px; }
+    .card span { display:block; margin-top:3px; font-size:12.5px; color:var(--muted); line-height:1.5; }
+    .arrow { margin-left:auto; color:var(--accent); font-size:22px; }
+    footer { margin-top:22px; font-size:12px; color:var(--muted); display:flex; gap:12px; flex-wrap:wrap; }
+    footer a { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">UATION.GITHUB.IO</p>
+    <h1>小东西。</h1>
+    <p class="lede">自己做一些顺手的小工具，放在这里。</p>
+
+    <a class="card" href="./qingchuan/">
+      <span class="mark" aria-hidden="true">轻</span>
+      <span>
+        <strong>轻传 · 四端文件直传</strong>
+        <span>Android / iPhone / Windows / macOS 互传文件。点对点直传，约 100 KB，可安装成应用。</span>
+      </span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <footer>
+      <a href="https://github.com/uation">GitHub</a>
+      <a href="https://github.com/uation/qingchuan">轻传源码</a>
+    </footer>
+  </main>
+</body>
+</html>
